@@ -842,7 +842,52 @@ if(Link.phone)(()=>{
     const cv=swQ('#swC'),x=cv.getContext('2d');(function dr(){if(!swQ('#swO'))return;SW.raf=requestAnimationFrame(dr);const W=cv.width,H=cv.height,sc=H/2/30,th=+swQ('#swTh').value;x.clearRect(0,0,W,H);x.strokeStyle='#ffffff22';x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();x.setLineDash([6,6]);x.strokeStyle='#ffffff33';[th,-th].forEach(v=>{x.beginPath();x.moveTo(0,H/2-v*sc);x.lineTo(W,H/2-v*sc);x.stroke()});x.setLineDash([]);
       const t1=performance.now();['#ff6b7a','#6be0a0','#ffd35a'].forEach((c,k)=>{x.strokeStyle=c;x.lineWidth=3;x.beginPath();SW.hist.forEach((h,i)=>{const px=W-(t1-h[0])/2200*W,py=H/2-Math.max(-30,Math.min(30,h[k+1]))*sc;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()})})()}
   function swClose(){swQ('#swO')?.remove();clearInterval(SW.dg);cancelAnimationFrame(SW.raf);removeEventListener('devicemotion',swMo);removeEventListener('deviceorientation',swOr);SW.on=false;SW.quiz=null;SW.hist=[];SW.mo=SW.no=0;draw(true)}
-  swG.onclick=()=>{const o=document.createElement('div');o.id='swMenu';o.style.cssText='position:fixed;inset:0;z-index:88;background:#050b3a99;display:grid;place-items:center';o.innerHTML='<div style="background:#fffaf0;color:#2a1a20;border-radius:24px;padding:20px;display:grid;gap:10px;min-width:260px;font-family:Jua,sans-serif"><b style="font-size:22px;font-weight:400">설정</b><button class="pill red" data-sw="sw">휘두르기 센서 테스트</button><button class="pill" data-sw="x">닫기</button></div>';document.body.append(o);o.onclick=e=>{const m=e.target.closest("[data-sw]")?.dataset.sw;if(m||e.target===o)o.remove();if(m==="sw")swOpen()}};
+  swG.onclick=()=>{const o=document.createElement('div');o.id='swMenu';o.style.cssText='position:fixed;inset:0;z-index:88;background:#050b3a99;display:grid;place-items:center';o.innerHTML='<div style="background:#fffaf0;color:#2a1a20;border-radius:24px;padding:20px;display:grid;gap:10px;min-width:260px;font-family:Jua,sans-serif"><b style="font-size:22px;font-weight:400">설정</b><button class="pill red" data-sw="sw">휘두르기 센서 테스트</button><button class="pill red" data-sw="pt">가리키기 커서 테스트</button><button class="pill" data-sw="x">닫기</button></div>';document.body.append(o);o.onclick=e=>{const m=e.target.closest("[data-sw]")?.dataset.sw;if(m||e.target===o)o.remove();if(m==="sw")swOpen();if(m==="pt")ptOpen()}};
+  /* ---- 가리키기 커서 테스트: 휴대폰을 레이저 포인터처럼 ----
+     누른 순간(또는 '가운데 맞추기')의 방향이 화면 가운데. SENS도만큼 돌리면 화면 끝까지.
+     치기 = 휙 쳐내는 순간(가속 또는 회전이 갑자기 커짐), 그 직전 커서 위치로 판정. */
+  const PT={on:false,or:null,orT:0,ax:'y',y0:0,p0:0,set:false,x:0,y:0,hist:[],mode:'free',t0:0,tg:null,res:[],path:null,inT:0,allT:0,lastHit:0,raf:0,mo:0,no:0,fl:null};
+  function ptOr(e){if(e.beta==null)return;PT.no++;PT.or=[e.alpha||0,e.beta,e.gamma||0];PT.orT=performance.now();if(!PT.set)ptCenter();ptAim()}
+  function ptMo(e){PT.mo++;const a=e.acceleration,g=e.accelerationIncludingGravity,w=e.rotationRate;let m=0;if(a&&a.x!=null)m=Math.hypot(a.x,a.y,a.z);else if(g&&g.x!=null)m=Math.abs(Math.hypot(g.x,g.y,g.z)-9.81);const rr=w&&w.alpha!=null?Math.hypot(w.alpha,w.beta,w.gamma):0,t=performance.now();
+    const th=+(swQ('#ptTh')?.value||12);if(t-PT.lastHit>320&&(m>th||rr>th*30)){PT.lastHit=t;const h=ptBefore(t-90);ptHit(t,h[1],h[2])}}
+  function ptCenter(){if(!PT.or)return;const a=vec(PT.or,'y'),b=vec(PT.or,'z');PT.ax=Math.abs(a[2])<=Math.abs(b[2])?'y':'z';[PT.y0,PT.p0]=yp(vec(PT.or,PT.ax));PT.set=true}
+  function ptAim(){if(!PT.set)return;const S=+(swQ('#ptS')?.value||20),[y,p]=yp(vec(PT.or,PT.ax));let dx=((y-PT.y0+540)%360)-180;const nx=Math.max(-1.3,Math.min(1.3,dx/S)),ny=Math.max(-.85,Math.min(.85,(p-PT.p0)/S));PT.x+=(nx-PT.x)*.6;PT.y+=(ny-PT.y)*.6;const t=performance.now();PT.hist.push([t,PT.x,PT.y]);if(PT.hist.length>90)PT.hist.shift()}
+  const ptBefore=t0=>{for(let i=PT.hist.length-1;i>=0;i--)if(PT.hist[i][0]<=t0)return PT.hist[i];return PT.hist[0]||[0,PT.x,PT.y]};
+  /* 과녁 치기: 바깥 고리가 1초 동안 줄어들어 과녁과 겹치는 순간에 휙 치기 */
+  function ptNewTarget(t){PT.tg={x:(Math.random()*2-1)*.75,y:(Math.random()*2-1)*.42,t:t+1000,r:.16}}
+  function ptHit(t,x,y){buzz(20);PT.fl={x,y,t};if(PT.mode!=='tap'||!PT.tg)return;const g=PT.tg,dt=t-g.t,inR=Math.hypot(x-g.x,(y-g.y))<=g.r*1.15;
+    const k=!inR?'빗나감':Math.abs(dt)<=110?'Perfect':Math.abs(dt)<=230?'Good':dt<0?'너무 빨라요':'너무 늦어요';PT.res.push([k,Math.round(dt)]);PT.msg=[k,dt,t];ptStat();if(Math.abs(dt)<=400||inR)ptNewTarget(t+500)}
+  /* 길 따라 그리기: 공이 2.500초 동안 곡선을 따라 움직이고, 커서가 공 근처에 있는 시간 비율 */
+  function ptNewPath(t){const r=()=>[(Math.random()*2-1)*.85,(Math.random()*2-1)*.5];PT.path={p:[[0,0],r(),r(),r()],t0:t+900,d:2500};PT.inT=PT.allT=0}
+  const ptBez=(P,u)=>{const v=1-u;return[0,1].map(i=>v*v*v*P[0][i]+3*v*v*u*P[1][i]+3*v*u*u*P[2][i]+u*u*u*P[3][i])};
+  function ptStat(){const e=swQ('#ptR');if(!e)return;if(PT.mode==='tap'){const n=PT.res.length,c=k=>PT.res.filter(r=>r[0]===k).length,ok=PT.res.filter(r=>r[0]==='Perfect'||r[0]==='Good'),avg=ok.length?Math.round(ok.reduce((a,r)=>a+r[1],0)/ok.length):0;e.textContent=n?`${n}번 · Perfect ${c('Perfect')} · Good ${c('Good')} · 빗나감 ${c('빗나감')} · 타이밍 벗어남 ${c('너무 빨라요')+c('너무 늦어요')}\n맞힌 것의 평균 타이밍: ${avg>0?avg+'ms 늦게':avg<0?(-avg)+'ms 빨리':'정확'}`:'원이 줄어들어 과녁과 겹치는 순간, 과녁을 가리킨 채 휙 쳐요.'}
+    else if(PT.mode==='path')e.textContent=PT.last!=null?`방금 길: 공을 따라간 비율 ${PT.last}%`+(PT.paths?.length?`\n평균 ${Math.round(PT.paths.reduce((a,b)=>a+b,0)/PT.paths.length)}% (${PT.paths.length}번)`:''):'노란 공을 커서로 계속 따라가요. 공이 움직이는 동안 커서가 공 근처에 있으면 점수가 올라요.';
+    else e.textContent='휴대폰을 움직여 커서를 움직여 보세요. 휙 치면 그 자리에 표시가 나요.'}
+  function ptDraw(){const cv=swQ('#ptC');if(!cv)return;PT.raf=requestAnimationFrame(ptDraw);const x=cv.getContext('2d'),W=cv.width,H=cv.height,X=v=>W/2+v*W/2,Y=v=>H/2-v*W/2,t=performance.now();
+    x.fillStyle='#0a1444';x.fillRect(0,0,W,H);x.strokeStyle='#ffffff18';x.lineWidth=2;x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();
+    if(PT.mode==='tap'){if(!PT.tg)ptNewTarget(t);const g=PT.tg,k=(g.t-t)/1000;if(t>g.t+450){PT.res.push(['놓침',0]);PT.msg=['놓침',0,t];ptStat();ptNewTarget(t+300)}
+      x.fillStyle='#ffe38a33';x.strokeStyle='#ffe38a';x.lineWidth=5;x.beginPath();x.arc(X(g.x),Y(g.y),g.r*W/2,0,7);x.fill();x.stroke();if(k>-.2){x.strokeStyle='#ffffffcc';x.lineWidth=4;x.beginPath();x.arc(X(g.x),Y(g.y),g.r*W/2*(1+Math.max(0,k)*2.200),0,7);x.stroke()}}
+    if(PT.mode==='path'){if(!PT.path)ptNewPath(t);const P=PT.path,u=(t-P.t0)/P.d;x.strokeStyle='#6be0a066';x.lineWidth=26;x.lineCap='round';x.beginPath();for(let i=0;i<=40;i++){const q=ptBez(P.p,i/40);i?x.lineTo(X(q[0]),Y(q[1])):x.moveTo(X(q[0]),Y(q[1]))}x.stroke();
+      const q=ptBez(P.p,Math.max(0,Math.min(1,u)));x.fillStyle='#ffd35a';x.beginPath();x.arc(X(q[0]),Y(q[1]),16,0,7);x.fill();
+      if(u>=0&&u<=1){PT.allT++;if(Math.hypot(PT.x-q[0],PT.y-q[1])<.13)PT.inT++}if(u>1.15){PT.last=Math.round(PT.inT/Math.max(1,PT.allT)*100);(PT.paths??=[]).push(PT.last);ptStat();ptNewPath(t)}}
+    if(PT.fl&&t-PT.fl.t<400){x.strokeStyle='#ff8a9a';x.lineWidth=4;x.beginPath();x.arc(X(PT.fl.x),Y(PT.fl.y),10+(t-PT.fl.t)/12,0,7);x.stroke()}
+    if(PT.msg&&t-PT.msg[2]<700){x.fillStyle=PT.msg[0]==='Perfect'?'#7bd88f':PT.msg[0]==='Good'?'#ffe38a':'#ff8a9a';x.font='bold 44px Jua,sans-serif';x.textAlign='center';x.fillText(PT.msg[0],W/2,60)}
+    x.fillStyle='#ffffff';x.strokeStyle='#e4263f';x.lineWidth=5;x.beginPath();x.arc(X(PT.x),Y(PT.y),13,0,7);x.fill();x.stroke();
+    if(!PT.or){x.fillStyle='#d7e1ff';x.font='26px sans-serif';x.textAlign='center';x.fillText('센서를 켜 주세요',W/2,H/2-20)}
+    const d=swQ('#ptD');if(d&&!(PT.dk++%30))d.textContent=`움직임 신호 ${PT.mo?'들어옴':'없음'} · 방향 신호 ${PT.no?'들어옴':'없음'} · 기준 축 ${PT.ax==='y'?'휴대폰 윗부분':'휴대폰 뒷면'}`}
+  async function ptStart(){if(PT.on)return;PT.on=true;addEventListener('deviceorientation',ptOr);addEventListener('devicemotion',ptMo);try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission)await DeviceMotionEvent.requestPermission();if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}const b=swQ('#ptGo');if(b){b.textContent='켜짐';b.disabled=true}}
+  function ptOpen(){if(swQ('#swO'))return;const o=document.createElement('div');o.id='swO';o.innerHTML=`<h2>가리키기 커서 테스트</h2>
+    <div class="c sm">휴대폰을 레이저 포인터처럼 써요. 휴대폰 윗부분(또는 뒷면)이 가리키는 방향을 따라 아래 화면의 빨간 점이 움직여요.\n1. '센서 켜기'를 누르고, 휴대폰을 편하게 앞으로 향한 채 '가운데 맞추기'를 눌러요.\n2. 아래에서 테스트를 골라요. 실제 게임에서는 이 점이 큰 화면에 나와요.</div>
+    <div class="rw"><button class="pill red" id="ptGo">센서 켜기</button><button class="pill" id="ptCt">가운데 맞추기</button></div>
+    <canvas id="ptC" width="800" height="450" style="height:auto;aspect-ratio:16/9"></canvas>
+    <div class="rw"><button class="pill" data-pm="free">자유롭게</button><button class="pill" data-pm="tap">과녁 치기</button><button class="pill" data-pm="path">길 따라 그리기</button></div>
+    <div class="c sm" id="ptR" style="text-align:center"></div>
+    <div class="c" style="display:grid;gap:8px"><label>커서 감도 (끝까지 가는 각도) <input type="range" id="ptS" min="10" max="40" step="1" value="20"><b id="ptSv">20°</b></label><label>치기 감도 <input type="range" id="ptTh" min="6" max="24" step="1" value="12"><b id="ptThv">12</b></label></div>
+    <div class="c sm" id="ptD"></div><div class="rw"><button class="pill" id="ptX">닫기</button></div>`;
+    document.body.append(o);swG.hidden=true;PT.mode='free';PT.res=[];PT.tg=null;PT.path=null;PT.paths=[];PT.last=null;PT.dk=0;ptStat();ptDraw();
+    o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ptGo')ptStart();if(b.id==='ptCt'){ptCenter();PT.x=PT.y=0;buzz([15,40,15])}if(b.id==='ptX')ptClose();if(b.dataset.pm){PT.mode=b.dataset.pm;PT.res=[];PT.tg=null;PT.path=null;PT.paths=[];PT.last=null;ptStat();o.querySelectorAll('[data-pm]').forEach(q=>q.classList.toggle('red',q===b))}};
+    swQ('#ptS').oninput=()=>swQ('#ptSv').textContent=swQ('#ptS').value+'°';swQ('#ptTh').oninput=()=>swQ('#ptThv').textContent=swQ('#ptTh').value}
+  function ptClose(){swQ('#swO')?.remove();cancelAnimationFrame(PT.raf);removeEventListener('deviceorientation',ptOr);removeEventListener('devicemotion',ptMo);PT.on=false;PT.set=false;PT.hist=[];PT.mo=PT.no=0;draw(true)}
   P.addEventListener('click',e=>{awake();const k=e.target.closest('[data-n]'),b=e.target.closest('[data-b]')?.dataset.b;
     if(k){pick=+k.dataset.n;err='';if(!img[pick])room.send('h',{t:'face',n:pick,h:host});draw()}
     if(b==='yes'||b==='force'){rtry=0;room.send('h',{t:'join',n:pick,force:b==='force',h:host})}if(b==='back'){pick=0;err='';num=0;draw()}
