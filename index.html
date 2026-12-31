@@ -493,7 +493,7 @@ button.k.on{background:var(--rd);color:#fff;border-color:#fff;animation:kon .8s 
 </style>
 <div class="scr" id="stest" hidden>
   <canvas id="stC"></canvas>
-  <div id="stTop"><h2>센서 테스트</h2><div id="stTabs"><button data-st="sw" aria-pressed="true">휘두르기</button><button data-st="oe" aria-pressed="false">응원단 리듬</button></div><button class="x" data-go="games">닫기</button></div>
+  <div id="stTop"><h2>센서 테스트</h2><div id="stTabs"><button data-st="sw" aria-pressed="true">휘두르기</button><button data-st="oe" aria-pressed="false">응원단 리듬</button></div><button class="x" data-go="link">닫기</button></div>
   <div id="stWho"></div>
   <div id="stInfo"></div>
 </div>
@@ -561,7 +561,8 @@ button.k.on{background:var(--rd);color:#fff;border-color:#fff;animation:kon .8s 
 /* 설정 */
 #mSet{background:var(--paper);border:4px solid #fff;box-shadow:0 7px 0 var(--edge),0 20px 44px #0a124a88;color:var(--ink);pointer-events:auto;position:absolute;left:26px;top:50%;translate:0 -50%;width:min(560px,calc(100% - 52px));max-height:calc(100% - 40px);overflow:auto;border-radius:30px;padding:22px 26px;display:flex;flex-direction:column;gap:12px}
 #mSet h2{font:34px/1 'Jua',sans-serif;color:#a8152f}#mSet .sub{color:var(--soft);font-size:15px;line-height:1.5}
-#mSet .mrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#mSet .mrow>b{font:19px 'Jua',sans-serif;width:92px;flex:none;color:var(--ink);font-weight:400}
+#mSet .mrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#mfTr{flex:1;min-width:160px;accent-color:#d0233f}.mtv{min-width:74px;text-align:right;color:#d0233f}#mSet .mrow>b{font:19px 'Jua',sans-serif;width:92px;flex:none;color:var(--ink);font-weight:400}
 #mSet .mj{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;align-items:center}#mSet .mj canvas{width:42px;height:42px;border-radius:50%;display:block;background:#fff}#mSet .mj .em{color:var(--soft);font-size:15px}
 #mSet .chips{display:flex;flex-wrap:wrap;gap:6px;flex:1}#mSet .chips button{min-height:40px;padding:4px 14px 2px;border-radius:99px;font:17px 'Jua',sans-serif;background:var(--tan);color:#5f403d;border:2.500px solid #0000}
 #mSet .chips button[aria-pressed=true]{background:var(--rc);color:#fff}#mSet .seg button:disabled{opacity:.35}
@@ -605,7 +606,7 @@ button.k.on{background:var(--rd);color:#fff;border-color:#fff;animation:kon .8s 
     <div class="mrow"><b>마피아 수</b><div class="seg" id="mM"></div></div>
     <div class="mrow"><b>직업</b><div class="chips" id="mR"></div></div>
     <p class="rinfo" id="mRi"></p>
-    <div class="mrow"><b>토론 시간</b><div class="seg" id="mfT"></div></div>
+    <div class="mrow"><b>토론 시간</b><input type="range" id="mfTr" min="30" max="300" step="15" aria-label="토론 시간"><b id="mfTv" class="mtv"></b></div>
     <div class="mrow"><b>죽은 사람</b><div class="seg" id="mD"><button data-kd="1">모든 직업 보기</button><button data-kd="0">아무것도 안 보기</button></div></div>
     <div class="mrow"><b>음성 안내</b><div class="seg" id="mV"><button data-kv="1">켜기</button><button data-kv="0">끄기</button></div></div>
     <p id="mfWarn"></p>
@@ -644,24 +645,23 @@ button.k.on{background:var(--rd);color:#fff;border-color:#fff;animation:kon .8s 
 #pad .lnk{color:#c3d1ff;text-decoration:underline;font-size:16px;min-height:44px;padding:4px 14px;font-family:'Noto Sans KR',sans-serif}
 #pad.ctl{padding:0;display:block}
 .stick{position:absolute;left:0;top:0;bottom:0;width:50%;touch-action:none}
-.stick .bs0{position:absolute;left:50%;top:56%;width:min(38vw,56vh,250px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#ffffff26,#ffffff12 60%,#ffffff2b);border:3px solid #ffffff66}
+.stick .bs0{position:absolute;left:50%;top:56%;width:min(38cqw,56cqh,250px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#ffffff26,#ffffff12 60%,#ffffff2b);border:3px solid #ffffff66}
 .stick .nb{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;margin:-21%;border-radius:50%;background:var(--cream);box-shadow:0 6px 0 var(--edge),0 12px 20px #050b3a88}
 .stick svg{position:absolute;width:26px;height:26px;stroke-width:3.500;opacity:.75}
 .acts{position:absolute;right:0;top:0;bottom:0;width:50%;touch-action:none}
-.acts button{position:absolute;width:min(17.500vw,27vh,128px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;color:#fff;font-size:clamp(18px,4.600vmin,28px);border:4px solid #fff;touch-action:none}
+.acts button{position:absolute;width:min(17.500cqw,27cqh,128px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;color:#fff;font-size:clamp(18px,4.600cqmin,28px);border:4px solid #fff;touch-action:none}
 .acts button.dn{transform:scale(.9);filter:brightness(1.250)}
 .acts .aP{left:27%;top:64%;background:linear-gradient(#ff8088,#e4263f);box-shadow:0 7px 0 #9a1230}.acts .aK{left:66%;top:78%;background:linear-gradient(#ffc766,#f08a1c);box-shadow:0 7px 0 #a4560a}.acts .aS{left:66%;top:39%;background:linear-gradient(#7cc0ff,#2f74ee);box-shadow:0 7px 0 #183f9a}
 .acts .aS.full{background:linear-gradient(#ffe894,#ffb52e);color:#5a2b10;animation:kon .6s ease-in-out infinite}
-.cinf{position:absolute;left:50%;top:max(34px,calc(env(safe-area-inset-top) + 30px));translate:-50% 0;width:min(70%,440px);pointer-events:none;font:20px/1.2 'Jua',sans-serif}
+.cinf{position:absolute;left:50%;top:26px;translate:-50% 0;width:min(70%,440px);pointer-events:none;font:20px/1.2 'Jua',sans-serif}
 .cinf div{height:18px;border-radius:10px;border:2.500px solid #fff;background:#0a1444;overflow:hidden;margin-top:6px}.cinf div u{display:block;height:100%;transform-origin:0 0;background:linear-gradient(#ff8d92,#e4263f)}.cinf.q2 div u{background:linear-gradient(#83bdff,#2f74ee)}
-#pad .rot{display:none}
-@media(orientation:portrait){#pad.ctl .rot{display:grid;position:absolute;inset:0;z-index:5;place-content:center;justify-items:center;gap:14px;padding:30px;text-align:center;background:radial-gradient(120% 70% at 50% 0,#2b4bb0,#12256f 55%,#0a1448)}#pad .rot svg{width:96px;height:96px;stroke:#fff;stroke-width:1.600;animation:rotp 2.200s ease-in-out infinite}#pad .rot b{font:26px 'Jua',sans-serif;font-weight:400}#pad .rot p{font:15px/1.6 'Noto Sans KR',sans-serif;color:#d7e1ff;white-space:pre-line}}
-@keyframes rotp{0%,25%{rotate:0deg}55%,100%{rotate:-90deg}}
+#pad.ctl .land{position:absolute;inset:0;container-type:size}
+@media(orientation:portrait){#pad.ctl .land{inset:auto;left:50%;top:50%;width:100dvh;height:100dvw;translate:-50% -50%;rotate:90deg}#pad.ctl #pStat{display:none}}
 </style>
 <button id="lkBtn" class="glass" hidden><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.500h2"/></svg><span></span><i></i></button>
 <div class="scr" id="link" hidden><section class="sheet"><header><canvas class="i3" data-icon="phone" width="192" height="192"></canvas><h2>휴대폰 연결</h2><button class="x" data-go="home" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
   <div class="body"><div id="lkTop"><div id="lkQr"></div><div><b id="lkH"></b><p id="lkP"></p></div></div><div id="lkWarn" class="warn" hidden></div>
-  <div class="row"><button class="btn g" id="lkOn"></button><button class="btn" id="lkClr">모두 내보내기</button></div>
+  <div class="row"><button class="btn g" id="lkOn"></button><button class="btn" id="lkClr">모두 내보내기</button><button class="btn" id="lkSt" onclick="window.party&&party.stOpen()">휴대폰 센서 테스트</button></div>
   <h3>참가 현황 <span id="lkN"></span></h3><div id="lkSeats"></div>
   <p class="note" style="margin-top:12px">휴대폰에서 자기 번호를 누르면 같은 순번의 캐릭터와 이어져요. 순번은 옵션의 캐릭터 순서와 같아요.</p></div></section></div>
 
@@ -774,7 +774,7 @@ if(Link.phone)(()=>{
     if(v==='fight')h=ui.pause?`${face(seat)}<h1>잠시 멈췄어요</h1><p>큰 화면에서 계속하기를 눌러 주세요.</p>`:'';
     if(v==='cheer')h=`<h1>응원해 주세요!</h1><button class="pill red bigb" data-b="hop">힘내라!</button><p>누르면 내 캐릭터가 뛰면서 응원해요.</p>`;
     if(v==='end')h=`${face(seat)}<h1>${ui.win===null?'게임이 끝났어요':ui.win?'이겼어요!':'아쉽게 졌어요'}</h1><p>큰 화면을 봐 주세요.</p>`;
-    if(v==='hsel'&&ui.g==='mafia')h=ui.me?`${face(seat)}<h1>참가 완료!</h1><p>지금 ${ui.cnt}명이 참가해요. 4명부터 시작할 수 있어요.\n게임이 시작되면 이 화면에 내 직업이 나와요.</p><button class="pill" data-b="run">안 할래요</button>`:`<h1>마피아 게임</h1><button class="pill red bigb" data-b="run">참가할래요!</button><p>지금 ${ui.cnt}명 참가</p>`;
+    if(v==='hsel'&&ui.g==='mafia')h=ui.me?`${face(seat)}<h1>참가 완료!</h1><p>지금 ${ui.cnt}명이 참가해요. 2명부터 시작할 수 있어요.\n게임이 시작되면 이 화면에 내 직업이 나와요.</p><button class="pill" data-b="run">안 할래요</button>`:`<h1>마피아 게임</h1><button class="pill red bigb" data-b="run">참가할래요!</button><p>지금 ${ui.cnt}명 참가</p>`;
     else if(v==='hsel'&&ui.g==='dart')h=ui.me?`${face(seat)}<h1>던질 준비 완료!</h1><p>지금 ${ui.cnt}명이 참가해요. 내 차례가 되면 휴대폰을 기울여 조준하고 던져요.</p><button class="pill" data-b="run">안 할래요</button>`:`<h1>다트 던지기</h1><button class="pill red bigb" data-b="run">던질래요!</button><p>안 누르면 구경하면서 응원할 수 있어요. 지금 ${ui.cnt}명 참가</p>`;
     else if(v==='hsel')h=ui.me?`${face(seat)}<h1>달릴 준비 완료!</h1><p>지금 ${ui.cnt}명이 달려요. 시작하면 화면을 빠르게 두드리세요.</p><button class="pill" data-b="run">안 달릴래요</button>`:`<h1>말달리기</h1><button class="pill red bigb" data-b="run">달릴래요!</button><p>안 누르면 구경하면서 응원할 수 있어요. 지금 ${ui.cnt}명 참가</p>`;
     if(v==='dart')h=`${face(seat)}<h1>${ui.ph==='pause'?'잠시 멈췄어요':E(ui.who)+' 차례예요'}</h1><p>내 점수 ${ui.sc}점 · ${ui.of}명 중 ${ui.rk}등</p>${DS.ask?'<button class="pill red" data-b="dsens">센서 켜기</button><p>내 차례에 휴대폰을 기울여 조준하려면 미리 켜 두세요.</p>':'<button class="pill red" data-b="hop">응원하기</button>'}`;
@@ -782,7 +782,7 @@ if(Link.phone)(()=>{
     if(v==='maf')h=mafView(ui);
     if(v==='rank')h=`${face(seat)}<h1>${ui.me?ui.me===1?'우승했어요!':`${ui.of}명 중 ${ui.me}등!`:`${E(ui.w)} 우승!`}</h1><p>큰 화면에서 순위를 확인해 보세요.</p><button class="pill red" data-b="hop">축하하기</button>`;
     if(v==='race'){P.className='ctl';h=`<div class="mash${ui.ph==='run'?'':' wt'}"><div class="rk"></div><div class="hit">${{wait:'준비!',run:'두드려요!',done:ui.f?'도착!':'끝!',pause:'멈춤'}[ui.ph]}</div><div class="pg"><u></u></div><div class="tc"></div></div>`}
-    if(v==='ctl'){P.className='ctl';h=`<div class="cinf q${ui.p+1}">${ui.p+1}P ${E(name(seat))}<div><u></u></div></div><div class="stick"><div class="bs0"><svg style="left:6px;top:calc(50% - 13px)" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg style="right:6px;top:calc(50% - 13px)" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg style="top:6px;left:calc(50% - 13px)" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg><svg style="bottom:6px;left:calc(50% - 13px)" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><div class="nb"></div></div></div><div class="acts"><button class="aS" data-a="S">스킬</button><button class="aP" data-a="P">펀치</button><button class="aK" data-a="K">킥</button></div><div class="rot"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><b>휴대폰을 가로로 돌려 주세요</b><p>격투 조작은 가로 화면에서 해요.\n자동 회전이 꺼져 있으면 켜 주세요.</p>${document.documentElement.requestFullscreen&&screen.orientation?.lock?'<button class="pill" data-b="land">가로 화면으로 바꾸기</button>':''}</div>`}
+    if(v==='ctl'){P.className='ctl';h=`<div class="land"><div class="cinf q${ui.p+1}">${ui.p+1}P ${E(name(seat))}<div><u></u></div></div><div class="stick"><div class="bs0"><svg style="left:6px;top:calc(50% - 13px)" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg style="right:6px;top:calc(50% - 13px)" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg style="top:6px;left:calc(50% - 13px)" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg><svg style="bottom:6px;left:calc(50% - 13px)" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg><div class="nb"></div></div></div><div class="acts"><button class="aS" data-a="S">스킬</button><button class="aP" data-a="P">펀치</button><button class="aK" data-a="K">킥</button></div></div>`}
     P.innerHTML=ST+h;if(v==='ctl'){ctl();ctlInfo()}if(v==='sctl'){sctl();sInfo()}if(v==='race'){mash();mashInfo()}if(v==='dthrow'){dpad();dInfo()}if(v==='maf'){mCard();mTime()}if(v==='dnc'){dnBind();dnInfo()}swGear(v);stat()}
   /* 연타: 누적 횟수를 보내므로 중간에 하나 빠져도 다음 신호에서 맞춰짐 */
   let taps=0,tapT=0,mine=0;const flush=()=>{tapT=0;send({t:'tap',c:taps})};
@@ -792,9 +792,9 @@ if(Link.phone)(()=>{
   function sctl(){P.querySelectorAll('.sbt button').forEach(b=>{const a=b.dataset.a;b.onpointerdown=e=>{e.preventDefault();b.classList.add('dn');keys.add(a);buzz(10);hold()};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{if(!keys.has(a))return;b.classList.remove('dn');keys.delete(a);hold()}})}
   function ctlInfo(){const u=P.querySelector('.cinf u');if(u)u.style.transform=`scaleX(${Math.max(0,ui.hp/100)})`;P.querySelector('.aS')?.classList.toggle('full',ui.g>=100)}
   function ctl(){const z=P.querySelector('.stick'),bs=P.querySelector('.bs0'),nb=P.querySelector('.nb');let id=null,cx,cy,r;
-    const mv=e=>{const dx=(e.clientX-cx)/r,dy=(e.clientY-cy)/r,l=Math.hypot(dx,dy),k=l>1?1/l:1;nb.style.transform=`translate(${dx*k*r*.62}px,${dy*k*r*.62}px)`;for(const a of'LRUD')keys.delete(a);if(l>.28){if(dx/l<-.38)keys.add('L');if(dx/l>.38)keys.add('R');if(dy/l<-.5)keys.add('U');if(dy/l>.5)keys.add('D')}hold()};
+    const mv=e=>{const sx=(e.clientX-cx)/r,sy=(e.clientY-cy)/r,rt=matchMedia('(orientation:portrait)').matches,dx=rt?sy:sx,dy=rt?-sx:sy,l=Math.hypot(dx,dy),k=l>1?1/l:1;nb.style.transform=`translate(${dx*k*r*.62}px,${dy*k*r*.62}px)`;for(const a of'LRUD')keys.delete(a);if(l>.28){if(dx/l<-.38)keys.add('L');if(dx/l>.38)keys.add('R');if(dy/l<-.5)keys.add('U');if(dy/l>.5)keys.add('D')}hold()};
     const up=e=>{if(e.pointerId!==id)return;id=null;nb.style.transform='';for(const a of'LRUD')keys.delete(a);hold()};
-    z.onpointerdown=e=>{e.preventDefault();if(id!==null)return;id=e.pointerId;z.setPointerCapture(id);const b=bs.getBoundingClientRect();cx=b.x+b.width/2;cy=b.y+b.height/2;r=b.width/2;mv(e)};z.onpointermove=e=>{if(e.pointerId===id)mv(e)};z.onpointerup=z.onpointercancel=up;
+    z.onpointerdown=e=>{e.preventDefault();if(id!==null)return;id=e.pointerId;z.setPointerCapture(id);const b=bs.getBoundingClientRect();cx=b.x+b.width/2;cy=b.y+b.height/2;r=Math.max(b.width,b.height)/2;mv(e)};z.onpointermove=e=>{if(e.pointerId===id)mv(e)};z.onpointerup=z.onpointercancel=up;
     P.querySelectorAll('.acts button').forEach(b=>{const a=b.dataset.a;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('dn');keys.add(a);buzz(12);hold()};b.onpointerup=b.onpointercancel=()=>{b.classList.remove('dn');keys.delete(a);hold()}})}
   /* ---- 다트: 기울여 조준하고 털어서 던지기 ----
      조준: 누른 순간을 기준으로 휴대폰 방향이 바뀐 만큼 조준점이 움직임(13도 = 판 반지름).
@@ -1043,7 +1043,6 @@ if(Link.phone)(()=>{
     if(b==='yes'||b==='force'){rtry=0;room.send('h',{t:'join',n:pick,force:b==='force',h:host})}if(b==='back'){pick=0;err='';num=0;draw()}
     if(b==='leave'){send({t:'bye'});seat=num=0;mem('xg-num',null);closeRtc();draw()}
     if(b==='run'&&ui.g==='dart'&&needPerm()&&!DS.live)askSensor();if(b==='dsens')askSensor();if(b==='dswipe'){DS.mode='swipe';DS.auto=false;mem('xg-dmode','swipe');DS.ask=false;dInfo();draw(true)}if(b==='dtilt'){DS.mode='tilt';mem('xg-dmode',null);dInfo()}
-    if(b==='land'){document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}
     if(b&&b.startsWith('m:')){send({t:'act',a:b});buzz(15)}
     if(b&&b.startsWith('st:')){send({t:'act',a:b});buzz(20);return}
     if(b==='hop'||b==='pick'||b==='run'){send({t:'act',a:b});buzz(20)}
@@ -1116,7 +1115,8 @@ const rnd=n=>{const a=new Uint32Array(1),m=Math.floor(2**32/n)*n;do crypto.getRa
 function pickGift(who,people,gifts){
   if(people.length!==gifts.length||(people.length===1&&gifts[0]===who))return null;
   const g=[...gifts];
-  do for(let i=g.length-1;i>0;i--){const j=rnd(i+1);[g[i],g[j]]=[g[j],g[i]]} while(people.some((p,i)=>p===g[i]));
+  const q=(p,x)=>p!==x&&!(p===9&&59>>x&1)&&!(x===9&&59>>p&1);let n=0;
+  do{for(let i=g.length-1;i>0;i--){const j=rnd(i+1);[g[i],g[j]]=[g[j],g[i]]}n++}while(people.some((p,i)=>n<40000?!q(p,g[i]):p===g[i]));
   return g[people.indexOf(who)];
 }
 const members=()=>S.chars.map((c,i)=>i).filter(i=>S.chars[i].on);
@@ -1696,6 +1696,7 @@ function setCam(cut){
   else if(mode==='race')raceCam(cut);
   else if(mode==='dart')dartCam(cut);
   else if(mode==='maf')mafCam(cut);
+  else if(mode==='dbg'){shot(DBG.p,DBG.l,cut,9)}
   else if(mode==='stest'){const n=W<=760,d=fit(n?6.500:7.500,n?9:6.500);shot(V(0,2+d*.08,DZ+d),V(0,1.700,DZ-.3),cut,4)}
   else if(mode==='dance'){const n=W<=760,d=fit(n?8.500:11.500,n?11:8.500);shot(V(0,2.100+d*.1,DZ+d),V(0,1.950,DZ-.4),cut,4)}
   else if(mode==='sort'){const n=W<=760,d=fit(n?11.500:18,n?16.500:14);shot(V(0,6+d*.06,FZ+1.300+d),V(0,6.300,FZ+1.300),cut,4)}
@@ -1868,8 +1869,7 @@ const MINIGAMES=[
  {id:'horse',name:'말달리기',desc:'2명부터 10명까지. 빠르게 두드릴수록 말이 빨리 달려요.',start:()=>{RC.g='race';go('hsel')}},
  {id:'sort',name:'선물 정리하기',desc:'1P와 2P가 대결해요. 쌓인 선물을 알맞은 자루에 빨리 나눠 담아요.',start:()=>{FS.game='sort';go('fsel')}},
  {id:'dance',name:'댄스 배틀',desc:'1P와 2P가 대결해요. 휴대폰을 쥐고 원이 겹칠 때 그 방향으로 휙 찔러 춤춰요.',start:()=>{FS.game='dance';go('fsel')}},
- {id:'stest',name:'센서 테스트',desc:'큰 화면을 보며 한 명씩 휴대폰 휘두르기와 응원단 리듬을 시험해요.',start:()=>{ST.c=null;go('stest')}},
- {id:'mafia',name:'마피아',desc:'4명부터 10명까지, 휴대폰 필수. 모닥불 앞에서 밤과 낮을 보내며 마피아를 찾아요.',start:()=>go('maf')}];
+ {id:'mafia',name:'마피아',desc:'2명부터 10명까지, 휴대폰 필수. 모닥불 앞에서 밤과 낮을 보내며 마피아를 찾아요.',start:()=>go('maf')}];
 $('#gBody').innerHTML='<p class="note" style="margin:0 0 12px">키보드 하나로 함께 하거나, 각자 휴대폰을 조작기로 쓸 수 있어요. <button class="btn" data-go="link" style="min-height:36px;font-size:16px;margin-left:4px">휴대폰 연결</button></p>'+MINIGAMES.map(g=>`<article class="gm"><canvas class="i3" data-icon="${g.id}" width="192" height="192"></canvas><h3>${g.name}</h3><p>${g.desc}</p>${g.start?`<button class="btn g" data-game="${g.id}">시작하기</button>`:'<b>준비 중</b>'}</article>`).join('');
 
 $('#gBody').addEventListener('click',e=>{const g=e.target.closest('[data-game]');if(g){sfx.click();MINIGAMES.find(m=>m.id===g.dataset.game).start()}});
@@ -2291,8 +2291,8 @@ function lkResume(){try{const o=JSON.parse(localStorage.getItem(LKEY));if(o?.on)
    달릴 사람만 참가합니다. 휴대폰은 "달릴래요"를 누른 사람만, 키보드는 최대 2명.
    이동 거리는 연타 횟수에 비례하고, 말과 자리에 따른 차이는 없습니다. */
 const RC={g:'race',ph:'',p:[],t:0,len:1,join:new Map,pause:false,slow:0,order:[],ready:false};
-const RLEN=[['짧게',11],['보통',18],['길게',28]]; // 초당 8번 두드릴 때 걸리는 시간(초)
-const X0=-72,X1=72,TY=.62,DRAG=1.300,TAPMAX=16;
+const RLEN=[['짧게',17],['보통',28],['길게',43]]; // 초당 8번 두드릴 때 걸리는 시간(초)
+const X0=-110,X1=110,TY=.62,DRAG=1.300,TAPMAX=16;
 const rLimit=()=>Math.round(RLEN[RC.len][1]*1.600+4);
 const isRace=()=>mode==='hsel'||mode==='race';
 /* 트랙은 처음 들어올 때 한 번만 만듭니다 */
@@ -2319,7 +2319,7 @@ function buildTrack(){if(trackG)return;trackG=new T.Group;const g=trackG,W0=17.5
   const lamp=[],lm=new T.MeshBasicMaterial({color:'#ffe3a0',toneMapped:false});for(let x=X0-6;x<=X1+10;x+=12){s.add(mesh(new T.CylinderGeometry(.07,.1,3.800,10),iron,[x,1.900,18.200]),mesh(new T.CylinderGeometry(.24,.17,.55,6),lm,[x,4,18.200],false),mesh(new T.ConeGeometry(.34,.3,6),iron,[x,4.420,18.200]),mesh(new T.SphereGeometry(.28,12,8,0,6.283,0,1.500),snowM,[x,4.360,18.200]));lamp.push(V(x,4,18.300))}
   const gl0=(P,c,z,o)=>{const m=new T.PointsMaterial({color:c,size:z,map:glowT,transparent:true,opacity:o,depthWrite:false,blending:T.AdditiveBlending,fog:false,toneMapped:false}),q=new T.Points(new T.BufferGeometry().setFromPoints(P),m);q.frustumCulled=false;g.add(q)};gl0(lamp,'#ffb95e',4.500,.75);gl0(lamp,'#fff0c4',1.600,.9);
   for(let k=1;k<4;k++){const x=mix(X0,X1,k/4);s.add(mesh(new T.CylinderGeometry(.09,.09,2.600,10),cm,[x,TY+1.300,z1-.1]));const b=mesh(new T.PlaneGeometry(1.900,.95),new T.MeshBasicMaterial({toneMapped:false,transparent:true,map:tex(cvs(256,128,c=>{c.fillStyle='#fffaf0';c.beginPath();c.roundRect(4,4,248,120,30);c.fill();c.lineWidth=8;c.strokeStyle='#e4263f';c.stroke();c.fillStyle='#43282f';c.font='66px Jua,"Noto Sans KR",sans-serif';c.textAlign='center';c.fillText(['','25%','절반!','75%'][k],128,88)}))}),[x,TY+2.700,z1+.05],false);b.userData.solo=1;g.add(b)}
-  for(let i=0;i<14;i++){const x=X0+8+i*10.500,b=boxParts(new T.Group,WRAP[i%7]),q=R(.9,1.500);b.position.set(x,TY-.3+.38*q,17.600);b.scale.setScalar(q);b.rotation.y=R(-.5,.5);s.add(b)}
+  for(let i=0;i<Math.floor((X1-X0-16)/10.500);i++){const x=X0+8+i*10.500,b=boxParts(new T.Group,WRAP[i%7]),q=R(.9,1.500);b.position.set(x,TY-.3+.38*q,17.600);b.scale.setScalar(q);b.rotation.y=R(-.5,.5);s.add(b)}
   /* 출발선·결승선 아치 */
   [[X0-2.600,'출발','#12a06d'],[X1+1.300,'결승','#e4263f']].forEach(([x,t,c],q)=>{[z1+.2,Z+W0/2-.5].forEach(z=>{s.add(mesh(new T.CylinderGeometry(.2,.22,5.600,16),cm,[x,TY+2.800,z]),mesh(new T.SphereGeometry(.34,18,12),gold,[x,TY+5.800,z]))});
     const bw=W0-1,tx=tex(cvs(1024,128,k=>{k.fillStyle=c;k.fillRect(0,0,1024,128);k.fillStyle='#fff6d8';for(let i=0;i<16;i++){k.beginPath();k.arc(32+i*64,12,7,0,7);k.arc(32+i*64,116,7,0,7);k.fill()}k.font='88px Jua,"Noto Sans KR",sans-serif';k.textAlign='center';[256,768].forEach(X=>k.fillText(t,X,96))}));[-1,1].forEach(k=>{const p=mesh(new T.PlaneGeometry(bw,1.300),new T.MeshStandardMaterial({map:tx,roughness:.6}),[x+k*.09,TY+5.100,Z]);p.rotation.y=k*Math.PI/2;p.userData.solo=1;g.add(p)});s.add(mesh(rbox(.16,.14,bw,.04),snowM,[x,TY+5.800,Z]));
@@ -2430,7 +2430,7 @@ const SK={
   slump:{n:'컨디션 저조',m:-.25,d:5,c:'#7b86a8',w:2,say:'오늘은 몸이 무거워요…'},
   fight:{n:'말다툼',m:-.35,d:4,c:'#c3172f',w:2,say:'기수와 말이 싸우기 시작했어요!'}};
 const OLDP=.1,DADP=.5,CUT=2.800;
-function skPlan(){const n=RC.len===2?4:2+rnd(3),T=RLEN[RC.len][1],ts=[];for(let k=0;k<80&&ts.length<n;k++){const t=R(2.200,T*.85);if(ts.every(x=>Math.abs(x-t)>(RC.len?2.800:2)))ts.push(t)}RC.skq=ts.sort((a,b)=>a-b);RC.cut=null;RC.p.forEach(p=>{skEnd(p,true)})}
+function skPlan(){const n=RC.len===2?6:3+rnd(4),T=RLEN[RC.len][1],ts=[];for(let k=0;k<80&&ts.length<n;k++){const t=R(2.200,T*.85);if(ts.every(x=>Math.abs(x-t)>(RC.len?2.800:2)))ts.push(t)}RC.skq=ts.sort((a,b)=>a-b);RC.cut=null;RC.p.forEach(p=>{skEnd(p,true)})}
 function skPick(){const ok=RC.p.filter(p=>!p.fin&&!p.fx&&p.x<X1-14);if(!ok.length){if(RC.p.some(p=>!p.fin&&p.x<X1-14))RC.skq.unshift(RC.t+.8);return}const p=ok[rnd(ok.length)],ks=Object.keys(SK).filter(k=>SK[k].w),tot=ks.reduce((a,k)=>a+SK[k].w,0);let r=R(tot);const k=ks.find(k=>(r-=SK[k].w)<0)||ks[0];skFire(p,k)}
 function skFire(p,k){const s=SK[k];RC.skn=(RC.skn||0)+1;(RC.skl??=[]).push(k);p.fx={k,t:s.d,m:s.m};RC.cut={p,k,t:CUT,T:CUT};RC.cn=1;skBanner(p,k);skLook(p,true);skFx(p,k);popAt(p,k==='wed'?30:22);
   if(s.m>0){[660,880,1320].forEach((f,i)=>tone(f,.25,{type:'triangle',at:i*.07,v:.18}));noise(.25,{f:3000,v:.12})}else if(s.m<0){[440,370,300].forEach((f,i)=>tone(f,.3,{type:'sawtooth',at:i*.09,v:.08}))}else{[784,988,1175,1568].forEach((f,i)=>tone(f,.3,{type:'sine',at:i*.09,v:.15}))}
@@ -2921,7 +2921,7 @@ const ROLE={
   thug:{n:'건달',c:'#4a4656',d:'밤마다 한 명을 협박해서 다음 날 투표에 참여하지 못하게 해요.'},
   citizen:{n:'시민',c:'#e0952a',d:'토론과 투표로 마피아를 찾아내요.'}};
 const EXTRA=['doctor','police','soldier','politician','detective','thug'];
-const TALK=[[60,'1분'],[90,'1분 30초'],[120,'2분'],[180,'3분']];
+const tFmt=t=>{const m=Math.floor(t/60),x=t%60;return m?`${m}분${x?' '+x+'초':''}`:x+'초'};
 const MF={ph:'',join:new Set,cfg:{m:0,r:{doctor:1,police:1},dead:1,talk:120,voice:1},p:[],day:0,tm:0,onT:null,seq:[],st:0,L:0,Lt:0,acc:-1,focus:-1,win:'',pause:false,cnt:{},hk:''};
 try{const c=JSON.parse(localStorage.getItem('xmas-mafia-v1')||'null');if(c&&typeof c==='object')Object.assign(MF.cfg,c,{r:{...MF.cfg.r,...(c.r||{})}})}catch{}
 const mSave=()=>{try{localStorage.setItem('xmas-mafia-v1',JSON.stringify(MF.cfg))}catch{}};
@@ -2988,14 +2988,15 @@ function openMaf(){mode='maf';buildFire();fireG.visible=true;if(boardG)boardG.vi
   $('#mSet').hidden=false;$('#mRes').hidden=true;['#mTop','#mfList','#mNext','#mPz'].forEach(s=>$(s).hidden=true);$('#mSay').textContent='';$('#mTags').innerHTML='';
   bgm.begin();bgm.set('mday');mPlace();mSetDraw();setCam(true)}
 function mSetDraw(){if(MF.ph!=='setup')return;const j=[...MF.join].sort((a,b)=>a-b),n=j.length,mx=mMax(n),on=EXTRA.filter(k=>MF.cfg.r[k]);
-  $('#mPp').textContent=!PH.on?'마피아는 직업을 각자 휴대폰으로만 알려 줘서 휴대폰 연결이 꼭 필요해요.':`휴대폰에서 '참가할래요'를 누른 사람만 참가해요. 지금 ${n}명 · 4명부터 10명까지`;
+  $('#mPp').textContent=!PH.on?'마피아는 직업을 각자 휴대폰으로만 알려 줘서 휴대폰 연결이 꼭 필요해요.':`휴대폰에서 '참가할래요'를 누른 사람만 참가해요. 지금 ${n}명 · 2명부터 10명까지`;
   $('#mJ').innerHTML=n?j.map(c=>faceHTML(c)).join(''):'<span class="em">아직 아무도 없어요</span>';fillFaces($('#mJ'));$('#mLk').hidden=PH.on;$('#mAll').hidden=!PH.on;
-  $('#mM').innerHTML=[0,1,2,3].map(k=>`<button data-km="${k}" aria-pressed="${MF.cfg.m===k}" ${k>mx&&n>=4?'disabled':''}>${k?k+'명':`자동${n>=4?` (${mCount(n)}명)`:''}`}</button>`).join('');
+  $('#mM').innerHTML=[0,1,2,3].map(k=>`<button data-km="${k}" aria-pressed="${MF.cfg.m===k}" ${k>mx&&n>=2?'disabled':''}>${k?k+'명':`자동${n>=2?` (${mCount(n)}명)`:''}`}</button>`).join('');
   $('#mR').innerHTML=EXTRA.map(k=>`<button data-kr="${k}" style="--rc:${ROLE[k].c}" aria-pressed="${!!MF.cfg.r[k]}">${ROLE[k].n}</button>`).join('');
   $('#mRi').textContent=(on.length?on:[]).map(k=>`${ROLE[k].n}: ${ROLE[k].d}`).join('\n')||'직업을 모두 끄면 마피아와 시민만으로 해요.';
-  $('#mfT').innerHTML=TALK.map(([s,l])=>`<button data-kt="${s}" aria-pressed="${MF.cfg.talk===s}">${l}</button>`).join('');
+  {const tr=$('#mfTr');MF.cfg.talk=Math.max(30,Math.min(300,+MF.cfg.talk||120));if(document.activeElement!==tr)tr.value=MF.cfg.talk;$('#mfTv').textContent=tFmt(MF.cfg.talk)}
   $$('#mD button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kd===+MF.cfg.dead));$$('#mV button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.kv===+MF.cfg.voice));
-  const w=!PH.on?'':n<4?`${4-n}명 더 필요해요.`:n>10?'10명까지 할 수 있어요.':mCount(n)+on.length>n?'직업이 사람보다 많아요. 직업을 몇 개 꺼 주세요.':'';$('#mfWarn').textContent=w;$('#mGo').disabled=!PH.on||!!w}
+  const w=!PH.on?'':n<2?`${2-n}명 더 필요해요.`:n>10?'10명까지 할 수 있어요.':'';const cut=Math.max(0,mCount(n)+on.length-n);$('#mfWarn').textContent=w||(n>=2&&cut?`사람이 적어서 이번 판에는 직업 ${cut}개가 무작위로 빠져요.`:'');$('#mGo').disabled=!PH.on||!!w}
+$('#mfTr').oninput=e=>{MF.cfg.talk=+e.target.value;$('#mfTv').textContent=tFmt(MF.cfg.talk);mSave()};
 $('#mSet').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sfx.click();const d=b.dataset;
   if(d.km!=null)MF.cfg.m=+d.km;if(d.kr)MF.cfg.r[d.kr]=MF.cfg.r[d.kr]?0:1;if(d.kt)MF.cfg.talk=+d.kt;if(d.kd!=null)MF.cfg.dead=+d.kd;if(d.kv!=null)MF.cfg.voice=+d.kv;
   if(b.id==='mAll'){chars.forEach((c,i)=>{if(PH.seats[i]&&online(i)&&MF.join.size<10)MF.join.add(i)});mPlace()}
@@ -3008,7 +3009,7 @@ function mPlace(){const part=MF.ph==='setup'?[...MF.join].sort((a,b)=>a-b):MF.p.
   rest.forEach((ci,k)=>{const c=chars[ci],a=Math.PI+(k-(rest.length-1)/2)*.42;c.root.visible=true;mUp(c);c.at(CF.x+Math.sin(a)*(r+2.900),0,CF.z+Math.cos(a)*(r+2.900),0);c.face2(CF.x,CF.z,99)})}
 function mUp(c){c.root.rotation.x=0;c.root.position.y=0;c.straight();c.pose='idle';c.mood('')}
 /* --- 게임 시작 --- */
-function mStart(){const j=[...MF.join].sort((a,b)=>a-b),n=j.length;if(n<4||!PH.on)return;const roles=[...Array(mCount(n)).fill('mafia'),...EXTRA.filter(k=>MF.cfg.r[k])];while(roles.length<n)roles.push('citizen');
+function mStart(){const j=[...MF.join].sort((a,b)=>a-b),n=j.length;if(n<2||!PH.on)return;const roles=[...Array(mCount(n)).fill('mafia'),...EXTRA.filter(k=>MF.cfg.r[k]).sort(()=>Math.random()-.5).slice(0,Math.max(0,n-mCount(n)))];while(roles.length<n)roles.push('citizen');
   for(let i=roles.length-1;i>0;i--){const k=rnd(i+1);[roles[i],roles[k]]=[roles[k],roles[i]]}
   MF.p=j.map((c,k)=>({c,k,role:roles[k],alive:true,armor:1,used:0,threat:-1,pick:null,lock:0,vote:null,fv:'',ok:0,sk:0,res:[],note:'',fd:0,fk:0,shown:0}));
   MF.day=0;MF.win='';MF.acc=-1;MF.focus=-1;MF.cnt={};MF.hk='';MF.seq=[];chars.forEach(mUp);
@@ -3039,7 +3040,7 @@ function mDawn(){if(MF.ph!=='night')return;MF.ph='dawn';timer(0);MF.seq=[];
 function mKill(p,delay){p.alive=false;p.fd=delay;p.fk=0;p.c0=chars[p.c].root.rotation.y}
 /* --- 낮 --- */
 const canVote=p=>p.alive&&p.threat!==MF.day,canFinal=p=>canVote(p)&&p.c!==MF.acc,weight=p=>p.role==='politician'?2:1;
-function mTalk(){MF.ph='talk';MF.p.forEach(p=>p.sk=0);mSay(`${MF.day}일째 낮, 토론을 시작합니다.\n제한 시간은 ${TALK.find(t=>t[0]===MF.cfg.talk)?.[1]||MF.cfg.talk+'초'}입니다.`);timer(MF.cfg.talk,mVote)}
+function mTalk(){MF.ph='talk';MF.p.forEach(p=>p.sk=0);mSay(`${MF.day}일째 낮, 토론을 시작합니다.\n제한 시간은 ${tFmt(MF.cfg.talk)}입니다.`);timer(MF.cfg.talk,mVote)}
 function mVote(){if(MF.ph!=='talk')return;MF.ph='vote';MF.p.forEach(p=>{p.vote=null;p.lock=0});MF.cnt={};sfx.gong();mSay('투표 시간입니다.\n처형할 사람을 휴대폰에서 골라 주세요.');timer(30,mTally)}
 function mTally(){if(MF.ph!=='vote')return;MF.ph='tally';timer(0);const cnt={};MF.p.filter(canVote).forEach(p=>{if(p.vote!=null&&p.vote>=0)cnt[p.vote]=(cnt[p.vote]||0)+weight(p)});MF.cnt=cnt;
   const top=Math.max(0,...Object.values(cnt)),tg=Object.keys(cnt).filter(k=>cnt[k]===top).map(Number);
@@ -3148,7 +3149,7 @@ await Promise.race([document.fonts.load('40px Jua','가의 선물?'+S.chars.map(
 $('#loadMsg').textContent='거의 다 됐어요';resize();holdDone();drawMusic();shootPortraits();icons();
 $('#fade').style.transition='none';$('#fade').style.opacity=1;enterIntro();lkResume();step(.016);draw();requestAnimationFrame(()=>{$('#fade').style.transition='';$('#fade').style.opacity=0});requestAnimationFrame(loop);
 /* 개발용: 콘솔에서 party.S 로 현재 설정을 볼 수 있습니다 */
-window.party={skipIntro:()=>openHome(),ST,stReq,stSwing,DN,danceHit,dnSong,MF,mafAct,RC,skFire,SK,DT,dartThrow,dartAim,dartScore,SO,sortKey,RC,raceJoin,gallop,PH,lkStart,uiFor,F,FS,MAP:()=>MAP,pads,KEYS,MV,down,get S(){return S},bgm,noiseB:()=>noiseB,pickGift,startShow,step,draw,info:()=>({...gl.info.render,geo:gl.info.memory.geometries,tex:gl.info.memory.textures}),chars,SHOTS,C,go,music,parseYT,get mode(){return mode},get shot(){return shotI},set stop(v){stop=v;if(!v)requestAnimationFrame(loop)}};
+let DBG=null;window.party={dbg:(p,l,ry,sp=2,z=8)=>{mode='dbg';SCR.forEach(x=>$('#'+x).hidden=true);DBG={p:V(...p),l:V(...l)};chars.forEach((c,i)=>{if(c.gift){const g=c.gift;c.give(null);dropGift(g)}c.root.visible=true;c.straight();c.at((i-4.5)*sp,0,z,ry);c.pose='idle';c.mood('')});C.tw=null;C.P.copy(DBG.p);C.L.copy(DBG.l);C.p.copy(DBG.p);C.l.copy(DBG.l)},chars,stOpen:()=>{sfx.click();ST.c=null;go('stest')},skipIntro:()=>openHome(),ST,stReq,stSwing,DN,danceHit,dnSong,MF,mafAct,RC,skFire,SK,DT,dartThrow,dartAim,dartScore,SO,sortKey,RC,raceJoin,gallop,PH,lkStart,uiFor,F,FS,MAP:()=>MAP,pads,KEYS,MV,down,get S(){return S},bgm,noiseB:()=>noiseB,pickGift,startShow,step,draw,info:()=>({...gl.info.render,geo:gl.info.memory.geometries,tex:gl.info.memory.textures}),chars,SHOTS,C,go,music,parseYT,get mode(){return mode},get shot(){return shotI},set stop(v){stop=v;if(!v)requestAnimationFrame(loop)}};
 </script>
 </body>
 </html>
