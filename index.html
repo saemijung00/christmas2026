@@ -1266,7 +1266,7 @@ function adopt(raw){
   if(s.greet.startsWith('오늘의 진행을 맡은 저희를'))s.greet=fresh().greet;
   s.hosts=[int(s.hosts[0],N,0),int(s.hosts[1],N,1)];if(s.hosts[0]===s.hosts[1])s.hosts=[0,1];
   const w=new Set,g=new Set;s.results=s.results.filter(r=>r&&int(r.who,N,-1)>=0&&int(r.gift,N,-1)>=0&&r.who!==r.gift&&!w.has(r.who)&&!g.has(r.gift)&&(w.add(r.who),g.add(r.gift),true)).map(r=>({who:r.who,gift:r.gift}));
-  s.tracks=s.tracks.filter(t=>t&&t.kind==='yt'&&/^[\w-]*$/.test(t.vid||'')&&/^[\w-]*$/.test(t.list||'')).map(t=>({kind:'yt',vid:t.vid||'',list:t.list||'',title:String(t.title||'유튜브 영상').slice(0,120)}));
+  s.tracks=s.tracks.filter(t=>t&&t.kind==='yt'&&/^[\w-]*$/.test(t.vid||'')&&/^[\w-]*$/.test(t.list||'')).map(t=>({kind:'yt',vid:t.vid||'',list:t.list||'',st:Math.max(0,Math.floor(+t.st||0)),title:String(t.title||'유튜브 영상').slice(0,120)}));
   return s;
 }
 let S;try{S=adopt(JSON.parse(localStorage.getItem(KEY)))}catch{S=fresh()}
@@ -1378,8 +1378,8 @@ const music={
       onReady:()=>{clearTimeout(to);this.yr=true;this.vol();ok()},onStateChange:e=>this.ytState(e.data),
       onError:e=>{const c=e.data;this.fail(c===101||c===150?'이 영상은 다른 사이트에서 재생하지 못하게 막혀 있어요. 다른 영상을 골라 주세요.':c===153?'유튜브가 이 주소를 확인하지 못했어요(오류 153). 웹에 올린 주소로 열어 주세요.':'영상을 찾을 수 없어요. 주소를 확인해 주세요.')}}})};
     const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{clearTimeout(to);no(bad)};document.head.append(s)})},
-  ytPlay(t){if(NY.usey&&!NY.on){NY.usey=false;NY.prm=0;try{this.yp.unMute()}catch{}this.vol()}this.ybad='';this.ytLoad().then(()=>{if(!this.want||this.t!==t)return;const key=t.vid+'|'+t.list;if(this.ykey===key&&!this.again){this.yp.playVideo()}else{this.ykey=key;this.again=false;t.list?this.yp.loadPlaylist({list:t.list,listType:'playlist'}):this.yp.loadVideoById(t.vid)}},m=>{this.fail(m)})},
-  ytState(s){if(NY.usey){nyState(s);return}if(BYE.yt){if(s===0)try{this.yp.seekTo(0,true);this.yp.playVideo()}catch{}return}if(this.t.kind!=='yt')return;
+  ytPlay(t){if(NY.usey&&!NY.on){NY.usey=false;NY.prm=0;try{this.yp.unMute()}catch{}this.vol()}this.ybad='';this.ytLoad().then(()=>{if(!this.want||this.t!==t)return;const key=t.vid+'|'+t.list+'|'+(t.st||0);if(this.ykey===key&&!this.again){this.yp.playVideo()}else{this.ykey=key;this.again=false;t.list?this.yp.loadPlaylist({list:t.list,listType:'playlist'}):this.yp.loadVideoById(ytAt(t))}},m=>{this.fail(m)})},
+  ytState(s){if(NY.usey){nyState(s);return}if(BYE.yt){if(s===0)try{this.yp.seekTo(parseYT(byeYT)?.st||0,true);this.yp.playVideo()}catch{}return}if(this.t.kind!=='yt')return;
     if(s===1){this.on=true;const n=this.yp.getVideoData?.().title;if(n&&this.t.title!==n){this.t.title=n;save()}drawMusic()}
     if(s===2){this.on=false;drawMusic()}
     if(s===0){let last=true;if(this.t.list)try{last=this.yp.getPlaylistIndex()>=this.yp.getPlaylist().length-1}catch{}if(last){this.on=false;this.again=true;this.select(this.i+1)}}}
@@ -1387,9 +1387,11 @@ const music={
 music.el.onended=()=>music.select(music.i+1);music.el.onpause=()=>{if(music.t.kind==='file'){music.on=false;drawMusic()}};
 music.i=clamp(int(S.cur,99,0),0,S.tracks.length+CAROLS.length-1);if(!Array.isArray(S.ntracks))S.ntracks=[];const TR=()=>music.set==='night'?S.ntracks:S.tracks;
 setInterval(()=>music.pump(),250);
-function parseYT(u){u=u.trim();if(/^[\w-]{11}$/.test(u))return{vid:u,list:''};let x;try{x=new URL(/^https?:/i.test(u)?u:'https://'+u)}catch{return null}
+function parseYT(u){u=u.trim();if(/^[\w-]{11}$/.test(u))return{vid:u,list:'',st:0};let x;try{x=new URL(/^https?:/i.test(u)?u:'https://'+u)}catch{return null}
   const h=x.hostname.replace(/^(www|m|music)\./,'');let vid='';if(h==='youtu.be')vid=x.pathname.slice(1).split('/')[0];else if(h==='youtube.com'||h==='youtube-nocookie.com')vid=x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{11})/)||[])[1]||'';else return null;
-  let list=x.searchParams.get('list')||'';if(!/^[\w-]*$/.test(list)||/^RD/.test(list))list='';if(!/^[\w-]{11}$/.test(vid))vid='';return vid||list?{vid,list:x.pathname==='/playlist'?list:vid?'':list}:null}
+  let list=x.searchParams.get('list')||'';if(!/^[\w-]*$/.test(list)||/^RD/.test(list))list='';if(!/^[\w-]{11}$/.test(vid))vid='';const pl=x.pathname==='/playlist';return vid||list?{vid,list:pl?list:vid?'':list,st:vid&&!pl?ytSec(x.searchParams.get('t')||x.searchParams.get('start')||x.searchParams.get('time_continue')||(x.hash.match(/[#&]t=([\w:]+)/)||[])[1]):0}:null}
+function ytSec(v){v=String(v||'').trim().toLowerCase();if(/^\d+(:\d+){1,2}$/.test(v))return v.split(':').reduce((a,b)=>a*60+ +b,0);const m=v.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);return m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0}
+const ytAt=t=>({videoId:t.vid,startSeconds:t.st||0}),ytFrom=p=>p?.st?` (${p.st>=60?(p.st/60|0)+'분 ':''}${p.st%60?p.st%60+'초':''}`.trimEnd()+'부터)':'';
 
 /* ---------- 3-1. 뽑기 전용 BGM ----------
    연출 장면마다 곡 구간이 바뀝니다. SHOTS의 b 값이 아래 이름과 연결됩니다.
@@ -3103,7 +3105,7 @@ addEventListener('keydown',e=>{if(BYE.on&&BYE.t>.6&&(e.key==='Escape'||e.key==='
 
 const BYEK='xmas-bye-v1';let byeYT=(()=>{try{return localStorage.getItem(BYEK)||''}catch{return''}})(),byeWas=null;
 function byeMusic(on){const p=byeYT&&parseYT(byeYT);
-  if(on){if(!p)return;byeWas={on:music.on||music.want};music.halt();BYE.yt=true;music.want=false;audio();music.ytLoad().then(()=>{if(!BYE.on)return;music.vol();p.list&&!p.vid?music.yp.loadPlaylist({list:p.list,listType:'playlist'}):music.yp.loadVideoById(p.vid);music.ykey=null},m=>toast(m))}
+  if(on){if(!p)return;byeWas={on:music.on||music.want};music.halt();BYE.yt=true;music.want=false;audio();music.ytLoad().then(()=>{if(!BYE.on)return;music.vol();p.list&&!p.vid?music.yp.loadPlaylist({list:p.list,listType:'playlist'}):music.yp.loadVideoById(ytAt(p));music.ykey=null},m=>toast(m))}
   else{if(!BYE.yt)return;BYE.yt=false;try{music.yp.stopVideo()}catch{}music.ykey=null;music.again=true;if(byeWas?.on)music.play();byeWas=null;drawMusic()}}
 
 /* ---------- 9-7a. 새해 노래: 해돋이에서 2027이 뜨면 서서히 커지며 재생 ----------
@@ -3119,22 +3121,22 @@ function nyVol(){const m=S.snd.mus/100,v=Math.pow(NY.lv,1.6);if(NY.usey){try{mus
 function nyWire(){if(NY.g||!audio())return;try{NY.src=ac.createMediaElementSource(nyEl);NY.g=ac.createGain();NY.g.gain.value=0;NY.src.connect(NY.g).connect(ac.destination)}catch{NY.g=null}}
 /* 화면을 누른 순간에 미리 준비해 두면, 2분 뒤에도 휴대폰에서 막히지 않고 재생돼요 */
 function nyPrime(){if(!nyHas()||NY.on||NY.prm)return;if(NY.url){NY.prm=1;nyWire();NY.lv=0;nyVol();nyEl.play().then(()=>{if(!NY.on){nyEl.pause();nyEl.currentTime=0}},()=>{});return}
-  const p=parseYT(NY.yt);if(!p.vid||music.t.kind==='yt'&&(music.on||music.want))return;NY.prm=1;audio();music.ytLoad().then(()=>{if(!NY.prm||NY.on)return;NY.usey=true;try{music.yp.mute();music.yp.loadVideoById(p.vid)}catch{}},()=>{})}
+  const p=parseYT(NY.yt);if(!p.vid||music.t.kind==='yt'&&(music.on||music.want))return;NY.prm=1;audio();music.ytLoad().then(()=>{if(!NY.prm||NY.on)return;NY.usey=true;try{music.yp.mute();music.yp.loadVideoById(ytAt(p))}catch{}},()=>{})}
 /* 원래 나오던 음악을 k(1→0)만큼 줄이고, 0이 되면 멈춤 */
 function nyDuck(k){if(k===NY.dk)return;NY.dk=k;if(k<=0){if(music.on||music.want){NY.was=true;music.halt();drawMusic()}vols();return}
   const m=S.snd.mus/100;if(musG)musG.gain.value=m**1.5*k;music.el.volume=clamp(m**1.5*k);if(music.t.kind==='yt'&&!NY.usey)try{music.yp.setVolume(m*100*k)}catch{}}
 function nyPlay(pv){if(NY.on||!nyHas())return;NY.on=true;NY.pv=pv;NY.dk=1;if(music.on||music.want){NY.was=true;music.halt();drawMusic()}vols();NY.lv=0;NY.tg=1;NY.sp=1/(pv?2.5:NYFADE);NY.hold=performance.now()+6000;
   if(NY.url){nyWire();nyVol();try{nyEl.currentTime=0}catch{}nyEl.play().then(()=>{NY.hold=0},()=>{if(!NY.on)return;toast('이 음악 파일은 재생할 수 없어요.');nyStop()})}
-  else{const p=parseYT(NY.yt),r=NY.prm===2;NY.usey=true;audio();music.ytLoad().then(()=>{if(!NY.on)return;music.ykey=null;try{music.yp.unMute();music.yp.setVolume(0);r?(music.yp.seekTo(0,true),music.yp.playVideo()):p.vid?music.yp.loadVideoById(p.vid):music.yp.loadPlaylist({list:p.list,listType:'playlist'})}catch{}},m=>{if(NY.on){toast(m);nyStop()}})}
+  else{const p=parseYT(NY.yt),r=NY.prm===2;NY.usey=true;audio();music.ytLoad().then(()=>{if(!NY.on)return;music.ykey=null;try{music.yp.unMute();music.yp.setVolume(0);r?(music.yp.seekTo(p.st,true),music.yp.playVideo()):p.vid?music.yp.loadVideoById(ytAt(p)):music.yp.loadPlaylist({list:p.list,listType:'playlist'})}catch{}},m=>{if(NY.on){toast(m);nyStop()}})}
   clearInterval(NY.tm);let l=performance.now();NY.tm=setInterval(()=>{const n=performance.now(),d=(n-l)/1000;l=n;if(NY.hold>n)return;NY.lv+=clamp(NY.tg-NY.lv,-d*NY.sp,d*NY.sp);nyVol()},60)}
 function nyStop(back=true){const used=NY.on||NY.prm||NY.was||NY.dk<1;clearInterval(NY.tm);const y=NY.usey,w=NY.was,pv=NY.pv;Object.assign(NY,{on:false,pv:false,usey:false,prm:0,lv:0,was:false,dk:1});if(!used)return;nyEl.pause();if(NY.g){NY.g.gain.cancelScheduledValues(ac.currentTime);NY.g.gain.value=0}
   if(y){try{music.yp.stopVideo();music.yp.unMute()}catch{}music.ykey=null;music.again=true}vols();if(w&&back)music.play();drawMusic();if(pv)hidRe()}
 /* 유튜브 상태: 준비 중이면 첫 화면에서 멈춰 두고, 끝나면 처음부터 다시 */
-function nyState(s){if(!NY.on){if(NY.prm===1&&s===1){NY.prm=2;try{music.yp.pauseVideo();music.yp.seekTo(0,true)}catch{}}return}if(s===1)NY.hold=0;if(s===0&&!parseYT(NY.yt)?.list)try{music.yp.seekTo(0,true);music.yp.playVideo()}catch{}}
+function nyState(s){const st=parseYT(NY.yt)?.st||0;if(!NY.on){if(NY.prm===1&&s===1){NY.prm=2;try{music.yp.pauseVideo();music.yp.seekTo(st,true)}catch{}}return}if(s===1)NY.hold=0;if(s===0&&!parseYT(NY.yt)?.list)try{music.yp.seekTo(st,true);music.yp.playVideo()}catch{}}
 /* 해돋이에서 매 프레임: 2027 직전에 원래 음악을 줄이고, 글자가 다 나오면 새해 노래 시작 */
 function nySun(t){if(!nyHas()||SR.out)return;if(NY.on)return;const a=SRDUR-6;if(t>a)nyDuck(clamp(1-(t-a)/6));if(t>SRDUR+1.8&&!SR.ny){SR.ny=1;nyPlay(false)}}
-const nyHTML=()=>`<div class="row"><span class="lb">새해 노래</span><b class="nyN">${NY.url?esc(NY.name):NY.yt?'유튜브 · '+esc(NY.yt.replace(/^https?:\/\/(www\.)?/,'')):'아직 없어요'}</b></div>
- <p class="note">2027이 뜨고 나면 이 노래가 ${NYFADE}초 동안 서서히 커져요. 음악 파일이나 유튜브 주소 중 하나로 정해 주세요. 끝까지 나오면 처음부터 다시 나와요.</p>
+const nyHTML=()=>`<div class="row"><span class="lb">새해 노래</span><b class="nyN">${NY.url?esc(NY.name):NY.yt?'유튜브 · '+esc(NY.yt.replace(/^https?:\/\/(www\.)?/,''))+ytFrom(parseYT(NY.yt)):'아직 없어요'}</b></div>
+ <p class="note">2027이 뜨고 나면 이 노래가 ${NYFADE}초 동안 서서히 커져요. 음악 파일이나 유튜브 주소 중 하나로 정해 주세요. 끝까지 나오면 다시 반복돼요. 유튜브는 주소 끝에 <b>t=61</b>처럼 초가 들어 있으면 그 부분부터 나와요.</p>
  <div class="row"><label class="btn nyF">음악 파일 고르기<input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" data-nyf="1"></label></div>
  <div class="row"><label for="nyU">유튜브 주소</label><input type="text" inputmode="url" id="nyU" placeholder="유튜브 주소" value="${esc(NY.yt)}"><button class="btn" data-pla="nyt">저장</button></div>
  ${nyHas()?`<div class="row"><button class="btn g" data-pla="nyp">${NY.pv?'멈추기':'들어보기'}</button><button class="btn" data-pla="sun2">2027 장면만 보기</button><button class="btn r" data-pla="nyx">노래 지우기</button></div>`:'<div class="row"><button class="btn" data-pla="sun2">2027 장면만 보기</button></div>'}`;
